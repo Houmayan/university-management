@@ -1,0 +1,49 @@
+import { Request, Response } from 'express';
+import { StudentService } from './student.service';
+
+const createStudent = async (req: Request, res: Response) => {
+  try {
+    const student = req.body.students;
+
+    const result = await StudentService.createStudentIntoDb(student);
+
+    res.status(200).json({
+      success: true,
+      message: 'Student created successfully',
+      data: result,
+    });
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+const getStudent = async (req: Request, res: Response) => {
+  try {
+    const result = await StudentService.getStrudentFromDb();
+    res.status(200).json({
+      success: true,
+      message: 'Students retrieved successfully',
+      data: result,
+    });
+  } catch (error) {
+    console.log(error);
+  }
+};
+const getSingleStudent = async (req: Request, res: Response) => {
+  try {
+    const id = req.params.id;
+    const result = await StudentService.getSingleStudentFromDb(id);
+    res.status(200).json({
+      success: true,
+      message: 'Student retrieved successfully',
+      data: result,
+    });
+  } catch (error) {
+    console.log(error);
+  }
+};
+export const StudentController = {
+  createStudent,
+  getStudent,
+  getSingleStudent,
+};
